@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import docx
 from docx import Document
@@ -537,7 +538,7 @@ def create_report():
         bold_prefix="Что теряется при антипаттерне пустой обработки catch (Exception e) {}?\n"
     )
 
-    output_path = r"C:\Users\sanya\.gemini\antigravity\scratch\lab04\REPORT_LAB04.docx"
+    output_path = Path(__file__).with_name("REPORT_LAB04.docx")
     doc.save(output_path)
     print(f"Report saved successfully to {output_path}")
 

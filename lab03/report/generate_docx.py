@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import docx
 from docx import Document
@@ -593,7 +594,7 @@ def create_report():
         bold_prefix="Что означает аннотация @Override?\n"
     )
 
-    output_path = r"C:\Users\sanya\.gemini\antigravity\scratch\lab03\REPORT_LAB03.docx"
+    output_path = Path(__file__).with_name("REPORT_LAB03.docx")
     doc.save(output_path)
     print(f"Report saved successfully to {output_path}")
 
