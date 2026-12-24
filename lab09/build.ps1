@@ -18,7 +18,8 @@ $ErrorActionPreference = 'Continue'
 javac '-J-Duser.language=en' --module-path out/mods --patch-module ru.fa.finance.cli=out --add-modules ru.fa.finance.cli -d out/probe out/Probe.java 2> out/access.txt
 if (!$LASTEXITCODE -or !(Select-String 'does not export|not visible' out/access.txt)) { throw 'Check out/access.txt' }
 $ErrorActionPreference = 'Stop'
-Get-Content out/access.txt
+Write-Host 'Expected compiler diagnostic:'
+Select-String 'is not visible|does not export' out/access.txt | ForEach-Object { Write-Host $_.Line }
 
 # Открываем поле только для модуля reflect на время запуска.
 java "-Dstdout.encoding=UTF-8" --module-path out/mods --add-opens ru.fa.finance.core/ru.fa.finance.model=ru.fa.finance.reflect -m $main
