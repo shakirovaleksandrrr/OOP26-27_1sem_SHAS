@@ -1,9 +1,9 @@
-# Run tests across all laboratory works (3, 4, 5, 6, 7)
+# Run tests across all laboratory works (3-12)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "   RUNNING ALL VERIFICATION TESTS (LABS 3, 4, 5, 6, 7)            " -ForegroundColor Cyan
+Write-Host "   RUNNING ALL VERIFICATION TESTS (LABS 3-12)            " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -40,8 +40,13 @@ foreach ($item in $tests) {
 }
 
 Write-Host "==================================================================" -ForegroundColor Cyan
+foreach ($lab in 'lab08','lab09','lab10','lab11','lab12') {
+    Write-Host "Testing $lab"
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\$lab\build.ps1"
+    if ($LASTEXITCODE) { $allPassed = $false }
+}
 if ($allPassed) {
-    Write-Host " [SUCCESS] ALL 5 LABS PASSED VERIFICATION SUITES (100% SUCCESS)!" -ForegroundColor Green
+    Write-Host " [SUCCESS] ALL 10 LABS PASSED VERIFICATION SUITES (100% SUCCESS)!" -ForegroundColor Green
 } else {
     Write-Host " [ERROR] Some tests failed." -ForegroundColor Red
 }
