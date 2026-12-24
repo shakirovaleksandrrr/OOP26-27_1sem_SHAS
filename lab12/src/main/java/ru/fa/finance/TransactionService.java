@@ -17,6 +17,15 @@ public class TransactionService {
     }
 
     public void addExpense(Transaction expense) {
+        BigDecimal total = expense.amount();
+        for (Transaction old : expenses()) {
+            if (old.date().equals(expense.date())) {
+                total = total.add(old.amount());
+            }
+        }
+        if (total.compareTo(dailyLimit) > 0) {
+            throw new IllegalArgumentException("Превышен дневной лимит");
+        }
         repository.save(expense);
     }
 }
