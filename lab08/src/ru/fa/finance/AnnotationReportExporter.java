@@ -26,7 +26,7 @@ public class AnnotationReportExporter {
             header.add(column.getAnnotation(ReportColumn.class).name());
         }
         StringJoiner table = new StringJoiner("\n");
-        table.add(header);
+        table.add(header.toString());
         for (Object item : objects) {
             if (!type.isInstance(item)) throw new IllegalArgumentException("Разные типы строк");
             StringJoiner row = new StringJoiner(" | ");
