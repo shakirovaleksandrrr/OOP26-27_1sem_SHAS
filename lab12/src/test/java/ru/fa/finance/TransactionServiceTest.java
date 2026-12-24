@@ -27,4 +27,13 @@ class TransactionServiceTest {
         assertThrows(IllegalArgumentException.class, () -> service.addExpense(taxi));
         verify(repository, never()).save(any());
     }
+
+    @Test
+    void acceptsExactLimitAndIgnoresYesterday() {
+        var yesterday = new Transaction(today.minusDays(1), new BigDecimal("500"), "Книги");
+        when(repository.findAll()).thenReturn(List.of(yesterday, lunch));
+        var taxi = new Transaction(today, new BigDecimal("200"), "Такси");
+        service.addExpense(taxi);
+        verify(repository).save(taxi);
+    }
 }
