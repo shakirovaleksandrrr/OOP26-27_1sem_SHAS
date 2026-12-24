@@ -16,13 +16,18 @@ public class TransactionService {
         return repository.findAll();
     }
 
-    public void addExpense(Transaction expense) {
-        BigDecimal total = expense.amount();
+    private BigDecimal spentOn(java.time.LocalDate date) {
+        BigDecimal total = BigDecimal.ZERO;
         for (Transaction old : expenses()) {
-            if (old.date().equals(expense.date())) {
+            if (old.date().equals(date)) {
                 total = total.add(old.amount());
             }
         }
+        return total;
+    }
+
+    public void addExpense(Transaction expense) {
+        BigDecimal total = spentOn(expense.date()).add(expense.amount());
         if (total.compareTo(dailyLimit) > 0) {
             throw new IllegalArgumentException("Превышен дневной лимит");
         }
